@@ -1,6 +1,13 @@
 def find_missing_ranges(frames: list[int]) -> dict:
     frame_set = set(frames)
-    min_val, max_val = min(frames), max(frames)
+    min_val = frames[0]
+    max_val = frames[0]
+    
+    for f in frames[1:]:
+        if f < min_val:
+            min_val = f
+        if f > max_val:
+            max_val = f
 
     gaps = []
     missing_count = 0
